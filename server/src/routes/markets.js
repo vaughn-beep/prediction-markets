@@ -55,8 +55,14 @@ router.get('/trending', async (req, res) => {
 });
 
 // GET /api/markets/categories - List categories
-router.get('/categories', (req, res) => {
-  res.json({ categories: marketAggregator.getCategories() });
+router.get('/categories', async (req, res) => {
+  try {
+    const categories = await marketAggregator.getCategories();
+    res.json({ categories });
+  } catch (error) {
+    console.error('Categories endpoint error:', error);
+    res.status(500).json({ error: 'Failed to fetch categories' });
+  }
 });
 
 // GET /api/markets/:id - Single market detail

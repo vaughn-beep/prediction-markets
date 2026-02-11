@@ -74,17 +74,24 @@ export async function searchMarkets(query) {
   );
 }
 
-export function getCategories() {
-  return [
-    'Politics',
-    'Elections',
-    'Sports',
-    'Crypto',
-    'Business',
-    'Science',
-    'Entertainment',
-    'General',
-  ];
+export async function getCategories() {
+  const markets = await getAllMarkets();
+  const categorySet = new Set();
+
+  markets.forEach(m => {
+    if (m.category) {
+      categorySet.add(m.category);
+    }
+  });
+
+  // Sort alphabetically, but put "General" last
+  const categories = Array.from(categorySet).sort((a, b) => {
+    if (a === 'General') return 1;
+    if (b === 'General') return -1;
+    return a.localeCompare(b);
+  });
+
+  return categories;
 }
 
 export default {
